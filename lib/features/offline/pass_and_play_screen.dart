@@ -159,7 +159,15 @@ class _PassAndPlayScreenState extends State<PassAndPlayScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(isImpostor ? 'YOU ARE THE IMPOSTOR' : 'YOU ARE A CREWMATE', style: TextStyle(color: isImpostor ? AppColors.accent : AppColors.secondary, fontSize: 20, fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+          Text(
+              isImpostor ? 'YOU ARE THE IMPOSTOR' : 'YOU ARE A CREWMATE',
+              style: TextStyle(
+                  color: isImpostor ? Colors.redAccent : Colors.blueAccent, // Changed colors here!
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.5
+              )
+          ),
           const SizedBox(height: 40),
           Container(
             padding: const EdgeInsets.all(24),

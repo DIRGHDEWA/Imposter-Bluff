@@ -32,6 +32,9 @@ dependencies:
     sdk: flutter
 
 
+  # Voice Chat
+  agora_rtc_engine: ^6.3.1
+  permission_handler: ^11.3.0
 
 
   cupertino_icons: ^1.0.8
@@ -63,10 +66,13 @@ dependencies:
   uuid: ^4.5.1
 
   # Share
-  share_plus: ^10.1.2
+  share_plus: ^13.2.0
 
 
   shared_preferences: ^2.2.3
+  firebase_core: ^4.11.0
+  firebase_database: ^12.4.4
+  app_links: ^7.0.0
 
 dev_dependencies:
   flutter_test:

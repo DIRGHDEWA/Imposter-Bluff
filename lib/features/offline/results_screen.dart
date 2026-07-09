@@ -6,6 +6,7 @@ import '../../widgets/neon_button.dart';
 import '../home/home_screen.dart';
 import 'category_selection_screen.dart';
 import 'discussion_screen.dart';
+import '../../core/services/stats_manager.dart';
 
 class ResultsScreen extends StatefulWidget {
   final List<Player> players;
@@ -43,8 +44,37 @@ class _ResultsScreenState extends State<ResultsScreen> {
   void initState() {
     super.initState();
     _calculateResults();
+    _saveGameStats();
   }
 
+  Future<void> _saveGameStats() async {
+    // 1. Calculate who won using the variables already processed by _calculateResults()
+    bool impostorsWon = !_impostorEliminated;
+
+    List<String> winners = [];
+    List<String> losers = [];
+
+    if (impostorsWon) {
+      winners = widget.players.where((p) => p.isImpostor).map((p) => p.name).toList();
+      losers = widget.players.where((p) => !p.isImpostor).map((p) => p.name).toList();
+    } else {
+      winners = widget.players.where((p) => !p.isImpostor).map((p) => p.name).toList();
+      losers = widget.players.where((p) => p.isImpostor).map((p) => p.name).toList();
+    }
+
+    // 2. Safely get the eliminated player's name from the local list
+    String eliminatedName = _eliminatedPlayers.isNotEmpty
+        ? _eliminatedPlayers.first.name
+        : "";
+
+    // 3. Save everything to the local database
+    await StatsManager.recordGameResults(
+      winners: winners,
+      losers: losers,
+      impostorsWon: impostorsWon,
+      eliminatedPlayerName: eliminatedName,
+    );
+  }
   void _calculateResults() {
     _allImpostors = widget.players.where((p) => p.isImpostor).toList();
     Map<String, int> voteCounts = {};

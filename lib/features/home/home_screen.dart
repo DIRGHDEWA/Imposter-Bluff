@@ -3,6 +3,8 @@ import '../../core/constants/app_colors.dart';
 import '../../core/services/settings_manager.dart';
 import '../../widgets/neon_button.dart';
 import '../offline/player_setup_screen.dart';
+import '../stats/leaderboard_screen.dart';
+import '../online/online_menu_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -83,29 +85,70 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             Expanded(
               child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.public, size: 100, color: AppColors.primary), // Your Game Icon Here
-                    const SizedBox(height: 20),
-                    const Text('IMPOSTOR X', style: TextStyle(color: Colors.white, fontSize: 48, fontWeight: FontWeight.bold, letterSpacing: 4, shadows: [Shadow(color: AppColors.primary, blurRadius: 20)])),
-                    const SizedBox(height: 60),
-                    NeonButton(
-                      text: 'PLAY OFFLINE',
-                      icon: Icons.groups,
-                      onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PlayerSetupScreen())),
-                    ),
-                    const SizedBox(height: 20),
-                    NeonButton(
-                      text: 'ONLINE (COMING SOON)',
-                      color: Colors.grey,
-                      icon: Icons.wifi,
-                      onPressed: () {},
-                    ),
-                  ],
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.public, size: 100, color: AppColors.primary),
+                      const SizedBox(height: 20),
+                      const Text(
+                          'IMPOSTOR X',
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 48,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 4,
+                              shadows: [Shadow(color: AppColors.primary, blurRadius: 20)]
+                          )
+                      ),
+                      const SizedBox(height: 60),
+
+                      // 1. OFFLINE LOCAL PLAY BUTTON
+                      NeonButton(
+                        text: 'LOCAL PASS & PLAY',
+                        icon: Icons.people,
+                        color: AppColors.primary,
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => const PlayerSetupScreen()),
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 20),
+
+                      // 2. ONLINE MULTIPLAYER BUTTON
+                      NeonButton(
+                        text: 'GLOBAL MULTIPLAYER',
+                        icon: Icons.public,
+                        color: AppColors.accent,
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => const OnlineMenuScreen()),
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 20),
+
+                      // 3. STATS LEADERBOARD BUTTON
+                      NeonButton(
+                        text: 'OPERATIVE STATS',
+                        icon: Icons.bar_chart,
+                        color: AppColors.secondary,
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => const LeaderboardScreen()),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
+
             // SETTINGS BUTTON AT BOTTOM
             Padding(
               padding: const EdgeInsets.all(16.0),
