@@ -2,68 +2,93 @@ import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class VoiceManager {
+  // TODO: Paste your actual Agora App ID inside these quotes!
+  static const String appId = "77b8d20571ad44849879ef84c0787712";
+
   static late RtcEngine _engine;
-  static bool _isInitialized = false;
-  static bool isMuted = true;// We start muted so there isn't sudden echo
-
+  static bool isMuted = true; // Start muted by default
   static bool isSpeakerOn = true;
+  static bool _isInitialized = false;
 
-  static Future<void> toggleSpeaker(bool enable) async {
-    isSpeakerOn = enable;
-    await _engine.setEnableSpeakerphone(enable);
-  }
-
-  // TODO: PASTE YOUR AGORA APP ID HERE
-  static const String _appId = 'a40143a615dd4247b4b8e23c8cec4927';
-
-  /// 1. Boot up the engine and ask for mic permissions
   static Future<void> init() async {
     if (_isInitialized) return;
 
-    // Ask the OS for microphone access
-    await [Permission.microphone].request();
+    print("🎙️ [VOICE] Requesting microphone permissions...");
+    // 1. Force the popup to ask for Microphone access
+    var status = await Permission.microphone.request();
+    if (status != PermissionStatus.granted) {
+      print("❌ [VOICE] Microphone permission denied by user!");
+      return;
+    }
 
-    // Create and initialize the Agora Engine
+    print("🎙️ [VOICE] Initializing Agora Engine...");
     _engine = createAgoraRtcEngine();
     await _engine.initialize(const RtcEngineContext(
-      appId: _appId,
+      appId: appId,
       channelProfile: ChannelProfileType.channelProfileCommunication,
     ));
 
-    _isInitialized = true;
-  }
-
-  /// 2. Join the secure voice channel
-  static Future<void> joinChannel(String roomCode) async {
-    if (!_isInitialized) await init();
-
-    // We use the 6-digit room code as the actual voice channel name!
-    // Passing '' for the token works because you set your Agora project to "Testing Mode"
-    await _engine.joinChannel(
-      token: '',
-      channelId: roomCode,
-      uid: 0, // 0 tells Agora to assign a random ID automatically
-      options: const ChannelMediaOptions(
-        clientRoleType: ClientRoleType.clientRoleBroadcaster,
-        autoSubscribeAudio: true,
-        publishMicrophoneTrack: true,
+    // 2. Set up the Debug Trackers!
+    _engine.registerEventHandler(
+      RtcEngineEventHandler(
+        onJoinChannelSuccess: (RtcConnection connection, int elapsed) {
+          print("✅ [VOICE] Successfully joined channel: ${connection.channelId}");
+        },
+        onUserJoined: (RtcConnection connection, int remoteUid, int elapsed) {
+          print("👋 [VOICE] Another operative (UID: $remoteUid) connected to audio!");
+        },
+        onUserOffline: (RtcConnection connection, int remoteUid, UserOfflineReasonType reason) {
+          print("👻 [VOICE] Operative (UID: $remoteUid) disconnected.");
+        },
+        onError: (ErrorCodeType err, String msg) {
+          print("🚨 [VOICE ERROR] $err : $msg");
+        },
       ),
     );
 
-    // Ensure the mic starts muted
-    await toggleMic(true);
+    _isInitialized = true;
+    print("✅ [VOICE] Initialization complete.");
   }
 
-  /// 3. Mute / Unmute the microphone
-  static Future<void> toggleMic(bool mute) async {
-    isMuted = mute;
-    await _engine.muteLocalAudioStream(mute);
+  static Future<void> joinChannel(String roomCode) async {
+    if (!_isInitialized) await init();
+
+    print("📡 [VOICE] Attempting to join channel: $roomCode...");
+
+    // Join the channel. (Leave token as empty string "" if using Testing Mode in Agora)
+    await _engine.joinChannel(
+      token: "",
+      channelId: roomCode,
+      uid: 0, // 0 lets Agora auto-assign a random ID
+      options: const ChannelMediaOptions(
+        autoSubscribeAudio: true,
+        publishMicrophoneTrack: true,
+        clientRoleType: ClientRoleType.clientRoleBroadcaster,
+      ),
+    );
+
+    // Apply the default states
+    await toggleMic(isMuted);
+    await toggleSpeaker(isSpeakerOn);
   }
 
-  /// 4. Leave the channel when the discussion ends
   static Future<void> leaveChannel() async {
-    if (_isInitialized) {
-      await _engine.leaveChannel();
-    }
+    if (!_isInitialized) return;
+    print("🔌 [VOICE] Leaving channel...");
+    await _engine.leaveChannel();
+  }
+
+  static Future<void> toggleMic(bool enable) async {
+    if (!_isInitialized) return;
+    isMuted = enable;
+    await _engine.muteLocalAudioStream(isMuted);
+    print(isMuted ? "🔇 [VOICE] Microphone MUTED" : "🎤 [VOICE] Microphone LIVE");
+  }
+
+  static Future<void> toggleSpeaker(bool enable) async {
+    if (!_isInitialized) return;
+    isSpeakerOn = enable;
+    await _engine.setEnableSpeakerphone(isSpeakerOn);
+    print(isSpeakerOn ? "🔊 [VOICE] Speaker ON" : "🔈 [VOICE] Speaker OFF");
   }
 }
