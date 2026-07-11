@@ -4,6 +4,8 @@ import '../models/player_profile.dart';
 class StatsManager {
   static const String _storageKey = 'player_profiles';
   static Map<String, PlayerProfile> _profiles = {};
+  static int totalGamesPlayed = 0;
+  static int totalWins = 0;
 
   // 1. Load all profiles when the app starts
   static Future<void> init() async {

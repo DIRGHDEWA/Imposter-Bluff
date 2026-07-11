@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
+import 'package:haptic_feedback/haptic_feedback.dart'; // NEW: Haptic package imported
 import 'settings_manager.dart';
 
 class SoundService {
@@ -27,5 +28,20 @@ class SoundService {
 
   static Future<void> stopBgm() async {
     await _bgmPlayer.stop();
+  }
+
+  // --- NEW: Haptic Feedback Function ---
+  static Future<void> vibrate(HapticsType type) async {
+    if (!SettingsManager.vibrationEnabled) return;
+
+    try {
+      // Safety check: Only vibrate if the device physically supports it
+      final canVibrate = await Haptics.canVibrate();
+      if (canVibrate) {
+        await Haptics.vibrate(type);
+      }
+    } catch (e) {
+      debugPrint('Haptics not supported on this device.');
+    }
   }
 }

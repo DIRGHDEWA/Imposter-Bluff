@@ -5,6 +5,7 @@ import '../../widgets/neon_button.dart';
 import '../offline/player_setup_screen.dart';
 import '../stats/leaderboard_screen.dart';
 import '../online/online_menu_screen.dart';
+import '../../screens/settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -27,57 +28,15 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() => _isLoading = false);
   }
 
-  void _showSettingsDialog() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: AppColors.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (context) {
-        return StatefulBuilder(
-            builder: (context, setModalState) {
-              return Padding(
-                padding: const EdgeInsets.all(24.0),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Text('GAME SETTINGS', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold, letterSpacing: 2)),
-                    const SizedBox(height: 24),
-                    SwitchListTile(
-                      title: const Text('Sound Effects & Music', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                      subtitle: const Text('Play immersive sounds during gameplay', style: TextStyle(color: AppColors.textSecondary)),
-                      activeColor: AppColors.primary,
-                      value: SettingsManager.audioEnabled,
-                      onChanged: (val) async {
-                        await SettingsManager.toggleAudio(val);
-                        setModalState(() {});
-                        setState(() {});
-                      },
-                    ),
-                    const Divider(color: Colors.grey),
-                    SwitchListTile(
-                      title: const Text('3D Animations', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                      subtitle: const Text('Card flips and dynamic transitions', style: TextStyle(color: AppColors.textSecondary)),
-                      activeColor: AppColors.primary,
-                      value: SettingsManager.animationsEnabled,
-                      onChanged: (val) async {
-                        await SettingsManager.toggleAnimations(val);
-                        setModalState(() {});
-                        setState(() {});
-                      },
-                    ),
-                    const SizedBox(height: 20),
-                  ],
-                ),
-              );
-            }
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    if (_isLoading) return const Scaffold(body: Center(child: CircularProgressIndicator(color: AppColors.primary)));
+    if (_isLoading) {
+      return const Scaffold(
+          body: Center(
+              child: CircularProgressIndicator(color: AppColors.primary)
+          )
+      );
+    }
 
     return Scaffold(
       body: SafeArea(
@@ -89,19 +48,44 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.public, size: 100, color: AppColors.primary),
-                      const SizedBox(height: 20),
-                      const Text(
-                          'IMPOSTOR X',
-                          style: TextStyle(
+                      const Icon(Icons.public, size: 80, color: AppColors.primary),
+                      const SizedBox(height: 10),
+
+                      // --- UPGRADED GAME LOGO ---
+                      Column(
+                        children: [
+                          const Text(
+                            'IMPOSTER',
+                            style: TextStyle(
                               color: Colors.white,
-                              fontSize: 48,
-                              fontWeight: FontWeight.bold,
-                              letterSpacing: 4,
-                              shadows: [Shadow(color: AppColors.primary, blurRadius: 20)]
-                          )
+                              fontSize: 52,
+                              fontWeight: FontWeight.w900,
+                              fontStyle: FontStyle.italic,
+                              letterSpacing: 8,
+                              shadows: [
+                                Shadow(color: Colors.redAccent, blurRadius: 20, offset: Offset(0, 2)),
+                                Shadow(color: Colors.redAccent, blurRadius: 40, offset: Offset(0, -2)),
+                              ],
+                            ),
+                          ),
+                          Text(
+                            'BLUFF',
+                            style: TextStyle(
+                              color: AppColors.accent,
+                              fontSize: 52,
+                              fontWeight: FontWeight.w900,
+                              fontStyle: FontStyle.italic,
+                              letterSpacing: 12,
+                              shadows: [
+                                Shadow(color: AppColors.accent, blurRadius: 20, offset: Offset(0, 2)),
+                                Shadow(color: AppColors.accent, blurRadius: 40, offset: Offset(0, -2)),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(height: 60),
+
+                      const SizedBox(height: 50),
 
                       // 1. OFFLINE LOCAL PLAY BUTTON
                       NeonButton(
@@ -152,15 +136,26 @@ class _HomeScreenState extends State<HomeScreen> {
             // SETTINGS BUTTON AT BOTTOM
             Padding(
               padding: const EdgeInsets.all(16.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.settings, color: AppColors.textSecondary, size: 30),
-                    onPressed: _showSettingsDialog,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                  );
+                },
+                child: const Padding(
+                  padding: EdgeInsets.all(8.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.settings, color: AppColors.textSecondary, size: 30),
+                      SizedBox(width: 8),
+                      Text('SETTINGS', style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.bold, letterSpacing: 1.5))
+                    ],
                   ),
-                  const Text('SETTINGS', style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.bold, letterSpacing: 1.5))
-                ],
+                ),
               ),
             ),
           ],

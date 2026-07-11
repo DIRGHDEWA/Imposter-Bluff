@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SettingsManager {
   static bool audioEnabled = true;
   static bool animationsEnabled = true;
+  static bool vibrationEnabled = true;
 
   static Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();

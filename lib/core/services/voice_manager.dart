@@ -55,6 +55,9 @@ class VoiceManager {
 
     print("📡 [VOICE] Attempting to join channel: $roomCode...");
 
+    // --- NEW: Force audio to the main loudspeaker immediately! ---
+    await _engine.setDefaultAudioRouteToSpeakerphone(true);
+
     // Join the channel. (Leave token as empty string "" if using Testing Mode in Agora)
     await _engine.joinChannel(
       token: "",
@@ -85,10 +88,13 @@ class VoiceManager {
     print(isMuted ? "🔇 [VOICE] Microphone MUTED" : "🎤 [VOICE] Microphone LIVE");
   }
 
+  // --- UPDATED: Actually mute incoming audio instead of routing to earpiece ---
   static Future<void> toggleSpeaker(bool enable) async {
     if (!_isInitialized) return;
     isSpeakerOn = enable;
-    await _engine.setEnableSpeakerphone(isSpeakerOn);
-    print(isSpeakerOn ? "🔊 [VOICE] Speaker ON" : "🔈 [VOICE] Speaker OFF");
+
+    // true = Mute everyone else, false = Hear everyone else
+    await _engine.muteAllRemoteAudioStreams(!isSpeakerOn);
+    print(isSpeakerOn ? "🔊 [VOICE] Incoming Audio ON" : "🔈 [VOICE] Incoming Audio MUTED");
   }
 }
