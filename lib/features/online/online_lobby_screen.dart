@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:app_links/app_links.dart';
-
+import '../../core/services/voice_service.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/services/network_manager.dart';
 import '../../core/services/voice_manager.dart';
@@ -13,6 +13,7 @@ import '../../widgets/neon_button.dart';
 import 'widgets/voice_controls_bar.dart';
 import 'online_role_screen.dart';
 import 'online_category_screen.dart';
+import 'widgets/global_chat_sheet.dart';
 
 class OnlineLobbyScreen extends StatefulWidget {
   final String roomCode;
@@ -39,7 +40,6 @@ class _OnlineLobbyScreenState extends State<OnlineLobbyScreen> {
   int _previousPlayerCount = 0;
 
   void _showStatsDialog(BuildContext context) {
-    // Dynamically pulls real data from your StatsManager
     int totalGames = StatsManager.totalGamesPlayed ?? 0;
     int totalWins = StatsManager.totalWins ?? 0;
     double winRate = totalGames > 0 ? (totalWins / totalGames) * 100 : 0.0;
@@ -74,7 +74,7 @@ class _OnlineLobbyScreenState extends State<OnlineLobbyScreen> {
                 ),
               ),
               ListTile(
-                title: const Text('SUCCESSFUL OPERATIONS', style: TextStyle(color: AppColors.textSecondary)),
+                title: const Text('SUCCESSFUL OPERATIONS', style: TextStyle(color: Colors.greenAccent, fontSize: 18, fontWeight: FontWeight.bold)),
                 trailing: Text(
                     '$totalWins',
                     style: const TextStyle(color: Colors.greenAccent, fontSize: 18, fontWeight: FontWeight.bold)
@@ -100,7 +100,7 @@ class _OnlineLobbyScreenState extends State<OnlineLobbyScreen> {
     _roomRef = FirebaseDatabase.instance.ref('rooms/${widget.roomCode}');
     _listenForGameStart();
 
-    // Connect to Voice the second they enter the Lobby
+    // 🎙️ STEP 3: Connect to Agora the second they enter the Lobby
     VoiceManager.joinChannel(widget.roomCode);
   }
 
@@ -130,7 +130,9 @@ class _OnlineLobbyScreenState extends State<OnlineLobbyScreen> {
   @override
   void dispose() {
     _roomSubscription?.cancel();
-    VoiceManager.leaveChannel();
+    // 🛠️ FIXED VOICE CHAT DROP-OFF:
+    // Removed VoiceManager.leaveChannel() from here so navigating to the Role or
+    // Category screens will keep the background Agora audio session alive!
     super.dispose();
   }
 
@@ -147,18 +149,30 @@ class _OnlineLobbyScreenState extends State<OnlineLobbyScreen> {
         builder: (_) => OnlineCategoryScreen(
           roomCode: widget.roomCode,
           playerNames: _currentPlayers,
+          playerName: widget.playerName,
         ),
       ),
     );
   }
 
-  void _shareInviteLink() {
-    final String deepLink = "imposterbluff://join?code=${widget.roomCode}";
+  // 🎙️ STEP 4: Handles cleanup if someone manually quits or backs out to the main menu
+  void _leaveLobbyManually() async {
+    await NetworkManager.leaveRoom(widget.roomCode, widget.playerName);
+    VoiceManager.leaveChannel(); // Explicit disconnect only when returning to base menu
+    if (mounted) {
+      Navigator.of(context).pop();
+    }
+  }
 
-    final String shareText =
-        "🕵️ You're invited to a classified mission in Imposter Bluff!\n\n"
-        "Room Code: ${widget.roomCode}\n\n"
-        "Tap the link to join instantly:\n$deepLink";
+  void _shareInviteLink() {
+    final String shareText = '''
+🕵️ You are invited to a secure mission in IMPOSTER BLUFF!
+
+ROOM CODE: ${widget.roomCode}
+
+Tap the link below to infiltrate the room automatically:
+https://imposter-bluff.netlify.app/join?code=${widget.roomCode}
+''';
 
     Share.share(shareText);
   }
@@ -170,12 +184,24 @@ class _OnlineLobbyScreenState extends State<OnlineLobbyScreen> {
       appBar: AppBar(
         title: const Text('SECURE LOBBY'),
         backgroundColor: Colors.transparent,
+        // Override back button to ensure graceful Agora cleanup if they quit early
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          onPressed: _leaveLobbyManually,
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.leaderboard, color: AppColors.secondary),
             onPressed: () => _showStatsDialog(context),
           ),
           const VoiceControlsBar(),
+
+          IconButton(
+            icon: const Icon(Icons.chat, color: Colors.white),
+            onPressed: () {
+              GlobalChatSheet.show(context, widget.roomCode, widget.playerName);
+            },
+          ),
         ],
       ),
       body: Column(

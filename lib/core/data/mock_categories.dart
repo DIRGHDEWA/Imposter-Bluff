@@ -372,7 +372,7 @@ class MockData {
       ],
     ),
     GameCategory(
-      id: '12',
+      id: '11',
       name: 'Superheroes & Villains',
       icon: '🦸',
       words: [
@@ -420,7 +420,7 @@ class MockData {
     ),
 
     GameCategory(
-      id: '11',
+      id: '12',
       name: 'Vehicles & Transport',
       icon: '🚁',
       words: [
@@ -474,7 +474,7 @@ class MockData {
       ],
     ),
     GameCategory(
-      id: '12',
+      id: '14',
       name: 'Objects',
       icon: '🧸',
       words: [
@@ -510,6 +510,820 @@ class MockData {
         GameWord(text: 'Mouse', hint: 'A pointing device used to control a computer.', impostorHint: 'The word is a computer accessory.')
       ],
     ),
+    GameCategory(
+      id: '14',
+      name: 'School Life',
+      icon: '🎒',
+      words: [
+        GameWord(
+          text: 'Blackboard',
+          hint: 'The large dark board where teachers write using chalk.',
+          impostorHint: 'The word is a common classroom object.',
+        ),
+        GameWord(
+          text: 'Chalk',
+          hint: 'A white stick used by teachers to write on the blackboard.',
+          impostorHint: 'The word is a classroom writing tool.',
+        ),
+        GameWord(
+          text: 'Principal',
+          hint: 'The head of a school who manages students and teachers.',
+          impostorHint: 'The word is an important school authority.',
+        ),
+        GameWord(
+          text: 'Teacher',
+          hint: 'The person responsible for educating students.',
+          impostorHint: 'The word is someone who works in a school.',
+        ),
+        GameWord(
+          text: 'Monitor',
+          hint: 'A student selected to help maintain discipline in class.',
+          impostorHint: 'The word is a student with extra responsibility.',
+        ),
+        GameWord(
+          text: 'Homework',
+          hint: 'Assignments given by teachers to complete at home.',
+          impostorHint: 'The word is a common school task.',
+        ),
+        GameWord(
+          text: 'Notebook',
+          hint: 'Used by students to write class notes and assignments.',
+          impostorHint: 'The word is a school stationery item.',
+        ),
+        GameWord(
+          text: 'School Bag',
+          hint: 'Students carry books and stationery in it every day.',
+          impostorHint: 'The word is something students carry daily.',
+        ),
+        GameWord(
+          text: 'Tiffin',
+          hint: 'The lunch box students bring to school.',
+          impostorHint: 'The word is related to lunch at school.',
+        ),
+        GameWord(
+          text: 'Pencil Box',
+          hint: 'A small container used to keep pencils, pens, and erasers.',
+          impostorHint: 'The word is a stationery storage item.',
+        ),
+        GameWord(
+          text: 'Compass Box',
+          hint: 'Contains geometry tools like a compass, divider, and protractor.',
+          impostorHint: 'The word is used in mathematics.',
+        ),
+        GameWord(
+          text: 'Uniform',
+          hint: 'The standard dress students wear to school.',
+          impostorHint: 'The word is worn by students.',
+        ),
+        GameWord(
+          text: 'Morning Assembly',
+          hint: 'A gathering where students pray, sing, and hear announcements.',
+          impostorHint: 'The word is a daily school activity.',
+        ),
+        GameWord(
+          text: 'PT Period',
+          hint: 'The class dedicated to physical exercise and sports.',
+          impostorHint: 'The word is a school activity related to fitness.',
+        ),
+        GameWord(
+          text: 'Library',
+          hint: 'A quiet place in school filled with books for reading.',
+          impostorHint: 'The word is a place inside a school.',
+        ),
+        GameWord(
+          text: 'Science Lab',
+          hint: 'Students perform scientific experiments here.',
+          impostorHint: 'The word is a special room in school.',
+        ),
+        GameWord(
+          text: 'Computer Lab',
+          hint: 'Students learn computer skills in this room.',
+          impostorHint: 'The word is a technology room in school.',
+        ),
+        GameWord(
+          text: 'Exam Hall',
+          hint: 'Students sit here to write their examinations.',
+          impostorHint: 'The word is related to school tests.',
+        ),
+        GameWord(
+          text: 'Report Card',
+          hint: 'Shows a student’s marks and academic performance.',
+          impostorHint: 'The word is related to school results.',
+        ),
+        GameWord(
+          text: 'Parent Meeting',
+          hint: 'An event where parents meet teachers to discuss progress.',
+          impostorHint: 'The word is a school event.',
+        ),
+        GameWord(
+          text: 'Attendance',
+          hint: 'The daily record of students present in class.',
+          impostorHint: 'The word is checked every school day.',
+        ),
+        GameWord(
+          text: 'Roll Number',
+          hint: 'The unique number assigned to every student.',
+          impostorHint: 'The word identifies a student in school.',
+        ),
+        GameWord(
+          text: 'Classroom',
+          hint: 'The room where students attend lessons.',
+          impostorHint: 'The word is an important place in school.',
+        ),
+        GameWord(
+          text: 'Whiteboard',
+          hint: 'A smooth board used with markers instead of chalk.',
+          impostorHint: 'The word is a classroom teaching tool.',
+        ),
+        GameWord(
+          text: 'School Bell',
+          hint: 'It rings to signal the start and end of periods.',
+          impostorHint: 'The word is heard throughout the school.',
+        ),
+        GameWord(
+          text: 'Bus Stop',
+          hint: 'The place where students wait for the school bus.',
+          impostorHint: 'The word is related to school transportation.',
+        ),
+        GameWord(
+          text: 'Holiday Homework',
+          hint: 'Assignments given to students during vacations.',
+          impostorHint: 'The word is school work done during holidays.',
+        ),
+        GameWord(
+          text: 'Annual Day',
+          hint: 'A celebration with cultural performances and prize distribution.',
+          impostorHint: 'The word is a major school event.',
+        ),
+        GameWord(
+          text: 'Sports Day',
+          hint: 'Students participate in races and athletic competitions.',
+          impostorHint: 'The word is a school event focused on sports.',
+        ),
+        GameWord(
+          text: 'Farewell',
+          hint: 'A special function organized for students leaving school.',
+          impostorHint: 'The word is a memorable school celebration.',
+        ),
+      ],
+    ),
+
+    GameCategory(
+      id: '15',
+      name: 'Indian Railway',
+      icon: '🚆',
+      words: [
+        GameWord(
+          text: 'Vande Bharat',
+          hint: 'India\'s semi-high-speed train with modern facilities.',
+          impostorHint: 'The word is a famous Indian train.',
+        ),
+        GameWord(
+          text: 'Rajdhani Express',
+          hint: 'A premium train connecting Delhi with state capitals.',
+          impostorHint: 'The word is a premium Indian train.',
+        ),
+        GameWord(
+          text: 'Shatabdi Express',
+          hint: 'A fast daytime train known for chair car travel.',
+          impostorHint: 'The word is a well-known Indian train.',
+        ),
+        GameWord(
+          text: 'Duronto Express',
+          hint: 'A long-distance train with very few stops.',
+          impostorHint: 'The word is an Indian express train.',
+        ),
+        GameWord(
+          text: 'Platform',
+          hint: 'Passengers wait here before boarding a train.',
+          impostorHint: 'The word is found at every railway station.',
+        ),
+        GameWord(
+          text: 'Railway Station',
+          hint: 'The place where trains arrive and depart.',
+          impostorHint: 'The word is related to train travel.',
+        ),
+        GameWord(
+          text: 'Ticket Checker',
+          hint: 'The railway official who verifies passengers\' tickets.',
+          impostorHint: 'The word is a railway employee.',
+        ),
+        GameWord(
+          text: 'Reservation',
+          hint: 'Booking a confirmed seat before travel.',
+          impostorHint: 'The word is related to train booking.',
+        ),
+        GameWord(
+          text: 'Waiting List',
+          hint: 'Your ticket is not confirmed yet.',
+          impostorHint: 'The word is related to train tickets.',
+        ),
+        GameWord(
+          text: 'RAC',
+          hint: 'Passengers share a berth until a seat becomes available.',
+          impostorHint: 'The word is a railway ticket status.',
+        ),
+        GameWord(
+          text: 'Sleeper Coach',
+          hint: 'A coach used for overnight train journeys.',
+          impostorHint: 'The word is a type of train coach.',
+        ),
+        GameWord(
+          text: 'AC Coach',
+          hint: 'An air-conditioned compartment in a train.',
+          impostorHint: 'The word is a railway coach.',
+        ),
+        GameWord(
+          text: 'Engine',
+          hint: 'The front part that pulls the train.',
+          impostorHint: 'The word is an important part of a train.',
+        ),
+        GameWord(
+          text: 'Loco Pilot',
+          hint: 'The person who drives the train.',
+          impostorHint: 'The word is a railway profession.',
+        ),
+        GameWord(
+          text: 'Whistle',
+          hint: 'A loud sound given before a train starts moving.',
+          impostorHint: 'The word is associated with trains.',
+        ),
+        GameWord(
+          text: 'Track',
+          hint: 'Steel rails on which trains run.',
+          impostorHint: 'The word is an important railway component.',
+        ),
+        GameWord(
+          text: 'Signal',
+          hint: 'Controls the movement of trains.',
+          impostorHint: 'The word is related to railway safety.',
+        ),
+        GameWord(
+          text: 'Foot Over Bridge',
+          hint: 'Passengers use it to cross platforms safely.',
+          impostorHint: 'The word is found at railway stations.',
+        ),
+        GameWord(
+          text: 'Pantry Car',
+          hint: 'Food is prepared and served from this coach.',
+          impostorHint: 'The word is a special railway coach.',
+        ),
+        GameWord(
+          text: 'IRCTC',
+          hint: 'The official online platform for booking train tickets.',
+          impostorHint: 'The word is related to Indian Railways.',
+        ),
+      ],
+    ),
+
+    GameCategory(
+      id: '16',
+      name: 'Indian Mythology',
+      icon: '🕉️',
+      words: [
+        GameWord(
+          text: 'Lord Rama',
+          hint: 'The hero of the Ramayana and the prince of Ayodhya.',
+          impostorHint: 'The word is a famous Hindu deity.',
+        ),
+        GameWord(
+          text: 'Lord Krishna',
+          hint: 'Played the flute and guided Arjuna in the Mahabharata.',
+          impostorHint: 'The word is a major Hindu deity.',
+        ),
+        GameWord(
+          text: 'Lord Shiva',
+          hint: 'Known as the Destroyer in the Hindu Trinity and carries a Trishul.',
+          impostorHint: 'The word is one of the principal Hindu gods.',
+        ),
+        GameWord(
+          text: 'Lord Ganesha',
+          hint: 'Elephant-headed god worshipped before starting anything new.',
+          impostorHint: 'The word is a beloved Hindu deity.',
+        ),
+        GameWord(
+          text: 'Hanuman',
+          hint: 'The devoted follower of Lord Rama with immense strength.',
+          impostorHint: 'The word is a legendary character from the Ramayana.',
+        ),
+        GameWord(
+          text: 'Ravana',
+          hint: 'The ten-headed king of Lanka.',
+          impostorHint: 'The word is a famous mythological king.',
+        ),
+        GameWord(
+          text: 'Lakshmana',
+          hint: 'The loyal younger brother of Lord Rama.',
+          impostorHint: 'The word is a character from the Ramayana.',
+        ),
+        GameWord(
+          text: 'Sita',
+          hint: 'The wife of Lord Rama who was abducted by Ravana.',
+          impostorHint: 'The word is a famous female character from Hindu mythology.',
+        ),
+        GameWord(
+          text: 'Arjuna',
+          hint: 'The greatest archer among the Pandavas.',
+          impostorHint: 'The word is a warrior from the Mahabharata.',
+        ),
+        GameWord(
+          text: 'Bhima',
+          hint: 'The strongest of the Pandava brothers.',
+          impostorHint: 'The word is one of the Pandavas.',
+        ),
+        GameWord(
+          text: 'Yudhishthira',
+          hint: 'The eldest Pandava known for always speaking the truth.',
+          impostorHint: 'The word is a Pandava brother.',
+        ),
+        GameWord(
+          text: 'Nakula',
+          hint: 'A Pandava known for his beauty and horse-riding skills.',
+          impostorHint: 'The word is one of the Pandavas.',
+        ),
+        GameWord(
+          text: 'Sahadeva',
+          hint: 'The youngest Pandava known for his wisdom.',
+          impostorHint: 'The word is one of the Pandavas.',
+        ),
+        GameWord(
+          text: 'Karna',
+          hint: 'A great warrior famous for his generosity and loyalty.',
+          impostorHint: 'The word is a legendary Mahabharata warrior.',
+        ),
+        GameWord(
+          text: 'Duryodhana',
+          hint: 'The eldest of the Kauravas and rival of the Pandavas.',
+          impostorHint: 'The word is a major Mahabharata character.',
+        ),
+        GameWord(
+          text: 'Draupadi',
+          hint: 'The wife of the five Pandava brothers.',
+          impostorHint: 'The word is a famous female character in the Mahabharata.',
+        ),
+        GameWord(
+          text: 'Indra',
+          hint: 'The king of the gods and the god of rain.',
+          impostorHint: 'The word is a Hindu deity.',
+        ),
+        GameWord(
+          text: 'Brahma',
+          hint: 'The creator in the Hindu Trinity.',
+          impostorHint: 'The word is one of the principal Hindu gods.',
+        ),
+        GameWord(
+          text: 'Vishnu',
+          hint: 'The preserver in the Hindu Trinity.',
+          impostorHint: 'The word is one of the principal Hindu gods.',
+        ),
+        GameWord(
+          text: 'Parvati',
+          hint: 'The wife of Lord Shiva and mother of Ganesha.',
+          impostorHint: 'The word is a Hindu goddess.',
+        ),
+      ],
+    ),
+
+    GameCategory(
+      id: '17',
+      name: 'Indian Brands',
+      icon: '🏷️',
+      words: [
+        GameWord(
+          text: 'Amul',
+          hint: 'India\'s most famous dairy brand known for butter and milk.',
+          impostorHint: 'The word is a popular Indian brand.',
+        ),
+        GameWord(
+          text: 'Parle-G',
+          hint: 'One of India\'s best-selling glucose biscuits.',
+          impostorHint: 'The word is a famous Indian food brand.',
+        ),
+        GameWord(
+          text: 'Britannia',
+          hint: 'Known for biscuits like Good Day and Marie Gold.',
+          impostorHint: 'The word is a popular Indian food company.',
+        ),
+        GameWord(
+          text: 'Haldiram',
+          hint: 'Famous for namkeen, sweets, and restaurants.',
+          impostorHint: 'The word is a well-known Indian food brand.',
+        ),
+        GameWord(
+          text: 'Patanjali',
+          hint: 'An FMCG company founded by Baba Ramdev.',
+          impostorHint: 'The word is a famous Indian consumer brand.',
+        ),
+        GameWord(
+          text: 'Dabur',
+          hint: 'Known for honey, Chyawanprash, and Ayurvedic products.',
+          impostorHint: 'The word is an Indian healthcare brand.',
+        ),
+        GameWord(
+          text: 'Himalaya',
+          hint: 'Popular for herbal face wash and personal care products.',
+          impostorHint: 'The word is an Indian wellness brand.',
+        ),
+        GameWord(
+          text: 'Boat',
+          hint: 'Known for affordable earphones, headphones, and smartwatches.',
+          impostorHint: 'The word is an Indian electronics brand.',
+        ),
+        GameWord(
+          text: 'Noise',
+          hint: 'Famous for smartwatches and wireless earbuds.',
+          impostorHint: 'The word is an Indian gadget brand.',
+        ),
+        GameWord(
+          text: 'Bisleri',
+          hint: 'India\'s most recognized packaged drinking water brand.',
+          impostorHint: 'The word is a popular beverage brand.',
+        ),
+        GameWord(
+          text: 'Paper Boat',
+          hint: 'Known for traditional Indian drinks like Aam Panna.',
+          impostorHint: 'The word is an Indian beverage brand.',
+        ),
+        GameWord(
+          text: 'MDH',
+          hint: 'A famous spice company recognized by its elderly mascot.',
+          impostorHint: 'The word is a well-known Indian spice brand.',
+        ),
+        GameWord(
+          text: 'Everest',
+          hint: 'One of India\'s biggest spice manufacturers.',
+          impostorHint: 'The word is a popular Indian spice brand.',
+        ),
+        GameWord(
+          text: 'Fevicol',
+          hint: 'A strong adhesive famous for its humorous advertisements.',
+          impostorHint: 'The word is a well-known Indian product.',
+        ),
+        GameWord(
+          text: 'Asian Paints',
+          hint: 'India\'s leading paint manufacturing company.',
+          impostorHint: 'The word is a famous Indian company.',
+        ),
+        GameWord(
+          text: 'Havells',
+          hint: 'Known for electrical appliances, fans, and switches.',
+          impostorHint: 'The word is an Indian electrical brand.',
+        ),
+        GameWord(
+          text: 'Bajaj',
+          hint: 'Famous for motorcycles, scooters, and electrical appliances.',
+          impostorHint: 'The word is a major Indian brand.',
+        ),
+        GameWord(
+          text: 'Hero',
+          hint: 'India\'s largest motorcycle manufacturer.',
+          impostorHint: 'The word is a famous Indian automobile brand.',
+        ),
+        GameWord(
+          text: 'Mahindra',
+          hint: 'Known for SUVs like Scorpio, Thar, and Bolero.',
+          impostorHint: 'The word is a major Indian automobile company.',
+        ),
+        GameWord(
+          text: 'Tata',
+          hint: 'An Indian conglomerate known for cars, steel, and software.',
+          impostorHint: 'The word is one of India\'s biggest companies.',
+        ),
+      ],
+    ),
+
+    GameCategory(
+      id: '18',
+      name: 'Indian TV Shows',
+      icon: '📺',
+      words: [
+        GameWord(
+          text: 'Taarak Mehta Ka Ooltah Chashmah',
+          hint: 'A comedy sitcom set in Gokuldham Society featuring Jethalal and Dayaben.',
+          impostorHint: 'The word is a famous Indian TV comedy show.',
+        ),
+        GameWord(
+          text: 'CID',
+          hint: 'A crime investigation show famous for ACP Pradyuman and Daya.',
+          impostorHint: 'The word is a popular Indian crime TV show.',
+        ),
+        GameWord(
+          text: 'Crime Patrol',
+          hint: 'A television series based on real-life crime cases.',
+          impostorHint: 'The word is an Indian crime show.',
+        ),
+        GameWord(
+          text: 'The Kapil Sharma Show',
+          hint: 'A comedy talk show featuring celebrity interviews and stand-up comedy.',
+          impostorHint: 'The word is a famous Indian comedy show.',
+        ),
+        GameWord(
+          text: 'Kaun Banega Crorepati',
+          hint: 'A quiz show hosted for many years by Amitabh Bachchan.',
+          impostorHint: 'The word is a popular Indian game show.',
+        ),
+        GameWord(
+          text: 'Indian Idol',
+          hint: 'A singing reality show where contestants compete to become the winner.',
+          impostorHint: 'The word is an Indian reality show.',
+        ),
+        GameWord(
+          text: 'Dance India Dance',
+          hint: 'A television competition for talented dancers.',
+          impostorHint: 'The word is a dance reality show.',
+        ),
+        GameWord(
+          text: 'Super Dancer',
+          hint: 'A dance competition featuring talented children.',
+          impostorHint: 'The word is an Indian dance show.',
+        ),
+        GameWord(
+          text: 'Bigg Boss',
+          hint: 'Celebrities live together in a house under constant surveillance.',
+          impostorHint: 'The word is a famous Indian reality show.',
+        ),
+        GameWord(
+          text: 'Shark Tank India',
+          hint: 'Entrepreneurs pitch their business ideas to successful investors.',
+          impostorHint: 'The word is a business reality show.',
+        ),
+        GameWord(
+          text: 'Roadies',
+          hint: 'A reality show filled with adventure, tasks, and auditions.',
+          impostorHint: 'The word is a youth reality show.',
+        ),
+        GameWord(
+          text: 'Splitsvilla',
+          hint: 'A reality show focused on relationships and competitions.',
+          impostorHint: 'The word is a dating reality show.',
+        ),
+        GameWord(
+          text: 'Sa Re Ga Ma Pa',
+          hint: 'One of India\'s oldest singing competitions.',
+          impostorHint: 'The word is a music reality show.',
+        ),
+        GameWord(
+          text: 'Laughter Chefs',
+          hint: 'Celebrities entertain viewers while cooking different dishes.',
+          impostorHint: 'The word is a cooking-based entertainment show.',
+        ),
+        GameWord(
+          text: 'MasterChef India',
+          hint: 'Home cooks compete to become India\'s best chef.',
+          impostorHint: 'The word is a cooking competition show.',
+        ),
+        GameWord(
+          text: 'Khatron Ke Khiladi',
+          hint: 'Contestants perform dangerous stunts under the host\'s guidance.',
+          impostorHint: 'The word is an adventure reality show.',
+        ),
+        GameWord(
+          text: 'Bhabiji Ghar Par Hain',
+          hint: 'A comedy serial revolving around two neighboring families.',
+          impostorHint: 'The word is an Indian comedy serial.',
+        ),
+        GameWord(
+          text: 'FIR',
+          hint: 'A comedy series set inside a police station.',
+          impostorHint: 'The word is a police comedy show.',
+        ),
+        GameWord(
+          text: 'Wagle Ki Duniya',
+          hint: 'A family sitcom based on the life of an ordinary middle-class man.',
+          impostorHint: 'The word is an Indian family TV show.',
+        ),
+        GameWord(
+          text: 'Mahabharat',
+          hint: 'A television adaptation of the legendary Indian epic.',
+          impostorHint: 'The word is a mythological TV series.',
+        ),
+      ],
+    ),
+    GameCategory(
+      id: '19',
+      name: 'Indian Childhood',
+      icon: '🧒',
+      words: [
+        GameWord(
+          text: 'Rasna',
+          hint: 'A popular drink concentrate famous for the slogan "I Love You Rasna".',
+          impostorHint: 'The word is a nostalgic Indian childhood product.',
+        ),
+        GameWord(
+          text: 'Phantom Cigarettes',
+          hint: 'A candy that looked like cigarettes and was popular among kids.',
+          impostorHint: 'The word is a famous childhood candy.',
+        ),
+        GameWord(
+          text: 'Boomer',
+          hint: 'A chewing gum famous for blowing bubbles.',
+          impostorHint: 'The word is a popular chewing gum.',
+        ),
+        GameWord(
+          text: 'Big Babool',
+          hint: 'A classic chewing gum known for its long-lasting flavor.',
+          impostorHint: 'The word is a famous chewing gum brand.',
+        ),
+        GameWord(
+          text: 'Mango Bite',
+          hint: 'A small mango-flavored candy loved by school children.',
+          impostorHint: 'The word is a nostalgic Indian candy.',
+        ),
+        GameWord(
+          text: 'Melody',
+          hint: 'A caramel chocolate famous for asking if it is chocolate or toffee.',
+          impostorHint: 'The word is a popular Indian candy.',
+        ),
+        GameWord(
+          text: 'Center Fresh',
+          hint: 'A chewing gum known for its cooling effect.',
+          impostorHint: 'The word is a chewing gum brand.',
+        ),
+        GameWord(
+          text: 'Center Fruit',
+          hint: 'A fruit-flavored chewing gum.',
+          impostorHint: 'The word is a chewing gum brand.',
+        ),
+        GameWord(
+          text: 'Alpenliebe',
+          hint: 'A creamy caramel candy available in many flavors.',
+          impostorHint: 'The word is a famous candy.',
+        ),
+        GameWord(
+          text: 'Kismi',
+          hint: 'A chewy toffee with a unique elaichi flavor.',
+          impostorHint: 'The word is a nostalgic Indian toffee.',
+        ),
+        GameWord(
+          text: 'Natraj Pencil',
+          hint: 'One of the most commonly used pencils in Indian schools.',
+          impostorHint: 'The word is a famous school stationery item.',
+        ),
+        GameWord(
+          text: 'Apsara Pencil',
+          hint: 'A popular pencil brand used by students.',
+          impostorHint: 'The word is a school stationery brand.',
+        ),
+        GameWord(
+          text: 'Camlin',
+          hint: 'Known for geometry boxes, colors, and school supplies.',
+          impostorHint: 'The word is a stationery brand.',
+        ),
+        GameWord(
+          text: 'Geometry Box',
+          hint: 'Contains a compass, divider, ruler, and protractor.',
+          impostorHint: 'The word is used in mathematics classes.',
+        ),
+        GameWord(
+          text: 'Water Bottle',
+          hint: 'Students carried it daily to stay hydrated at school.',
+          impostorHint: 'The word is a common school item.',
+        ),
+        GameWord(
+          text: 'Lunch Break',
+          hint: 'The favorite school period when students eat together.',
+          impostorHint: 'The word is a part of the school day.',
+        ),
+        GameWord(
+          text: 'PT Shoes',
+          hint: 'White shoes worn during physical education classes.',
+          impostorHint: 'The word is related to school sports.',
+        ),
+        GameWord(
+          text: 'Ink Pen',
+          hint: 'Many schools required students to switch to it after primary classes.',
+          impostorHint: 'The word is used for writing.',
+        ),
+        GameWord(
+          text: 'School Picnic',
+          hint: 'An educational and fun trip organized by the school.',
+          impostorHint: 'The word is a memorable school activity.',
+        ),
+        GameWord(
+          text: 'Summer Vacation',
+          hint: 'The longest holiday eagerly awaited by students every year.',
+          impostorHint: 'The word is a school holiday period.',
+        ),
+      ],
+    ),
+
+
+    GameCategory(
+      id: '20',
+      name: 'Indian Festivals & Traditions',
+      icon: '🎉',
+      words: [
+        GameWord(
+          text: 'Rangoli',
+          hint: 'Colorful designs made on the floor during festivals.',
+          impostorHint: 'The word is part of an Indian festival tradition.',
+        ),
+        GameWord(
+          text: 'Diya',
+          hint: 'A small oil lamp lit during Diwali.',
+          impostorHint: 'The word is used during Indian festivals.',
+        ),
+        GameWord(
+          text: 'Rakhi',
+          hint: 'A sacred thread tied by sisters on their brothers\' wrists.',
+          impostorHint: 'The word is related to an Indian festival.',
+        ),
+        GameWord(
+          text: 'Dandiya',
+          hint: 'A traditional dance performed with colorful sticks.',
+          impostorHint: 'The word is associated with an Indian celebration.',
+        ),
+        GameWord(
+          text: 'Garba',
+          hint: 'A popular folk dance performed during Navratri.',
+          impostorHint: 'The word is a traditional Indian dance.',
+        ),
+        GameWord(
+          text: 'Laddu',
+          hint: 'A round sweet commonly offered during festivals.',
+          impostorHint: 'The word is a popular Indian sweet.',
+        ),
+        GameWord(
+          text: 'Prasad',
+          hint: 'Food offered to a deity before being distributed to devotees.',
+          impostorHint: 'The word is related to worship.',
+        ),
+        GameWord(
+          text: 'Aarti',
+          hint: 'A ritual performed by waving a lit lamp before a deity.',
+          impostorHint: 'The word is part of Hindu worship.',
+        ),
+        GameWord(
+          text: 'Kalash',
+          hint: 'A sacred pot used in religious ceremonies.',
+          impostorHint: 'The word is used in Indian rituals.',
+        ),
+        GameWord(
+          text: 'Mehendi',
+          hint: 'Henna designs applied on hands during weddings and festivals.',
+          impostorHint: 'The word is part of Indian celebrations.',
+        ),
+        GameWord(
+          text: 'Puja',
+          hint: 'A religious ceremony performed to worship a deity.',
+          impostorHint: 'The word is related to Hindu worship.',
+        ),
+        GameWord(
+          text: 'Pandal',
+          hint: 'A temporary decorated structure built during festivals.',
+          impostorHint: 'The word is associated with Indian festivals.',
+        ),
+        GameWord(
+          text: 'Firecracker',
+          hint: 'Explosive fireworks commonly used during Diwali.',
+          impostorHint: 'The word is used during celebrations.',
+        ),
+        GameWord(
+          text: 'Tilak',
+          hint: 'A mark applied on the forehead during religious ceremonies.',
+          impostorHint: 'The word is related to Indian traditions.',
+        ),
+        GameWord(
+          text: 'Sherwani',
+          hint: 'A traditional outfit often worn by grooms.',
+          impostorHint: 'The word is traditional Indian clothing.',
+        ),
+        GameWord(
+          text: 'Lehenga',
+          hint: 'A colorful traditional dress worn by women.',
+          impostorHint: 'The word is traditional Indian attire.',
+        ),
+        GameWord(
+          text: 'Kurta',
+          hint: 'A long traditional shirt commonly worn during festivals.',
+          impostorHint: 'The word is Indian traditional clothing.',
+        ),
+        GameWord(
+          text: 'Pagdi',
+          hint: 'A traditional headgear worn on special occasions.',
+          impostorHint: 'The word is part of traditional Indian dress.',
+        ),
+        GameWord(
+          text: 'Sindoor',
+          hint: 'A red powder worn by many married Hindu women.',
+          impostorHint: 'The word is related to Indian marriage traditions.',
+        ),
+        GameWord(
+          text: 'Mangalsutra',
+          hint: 'A sacred necklace symbolizing marriage.',
+          impostorHint: 'The word is associated with Indian weddings.',
+        ),
+      ],
+    ),
+
+
+
+
+
+
+
+
+
 
   ];
 }

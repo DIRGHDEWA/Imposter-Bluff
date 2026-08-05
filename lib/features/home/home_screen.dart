@@ -32,13 +32,15 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return const Scaffold(
+          backgroundColor: AppColors.background,
           body: Center(
-              child: CircularProgressIndicator(color: AppColors.primary)
+              child: CircularProgressIndicator(color: AppColors.accent)
           )
       );
     }
 
     return Scaffold(
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -48,44 +50,56 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.public, size: 80, color: AppColors.primary),
-                      const SizedBox(height: 10),
-
-                      // --- UPGRADED GAME LOGO ---
-                      Column(
-                        children: [
-                          const Text(
-                            'IMPOSTER',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 52,
-                              fontWeight: FontWeight.w900,
-                              fontStyle: FontStyle.italic,
-                              letterSpacing: 8,
-                              shadows: [
-                                Shadow(color: Colors.redAccent, blurRadius: 20, offset: Offset(0, 2)),
-                                Shadow(color: Colors.redAccent, blurRadius: 40, offset: Offset(0, -2)),
-                              ],
-                            ),
+                      // --- NEW BIOMETRIC ICON ---
+                      // --- NEW BIOMETRIC HOODED LOGO ---
+                      Container(
+                        padding: const EdgeInsets.all(4), // Slight padding for the border
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle, // Keeps the glowing circle effect
+                          color: AppColors.surface,
+                          border: Border.all(color: AppColors.accent.withValues(alpha: 0.5), width: 2),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.accent.withValues(alpha: 0.2),
+                              blurRadius: 40,
+                              spreadRadius: 10,
+                            )
+                          ],
+                        ),
+                        child: ClipOval(
+                          child: Image.asset(
+                            'assets/images/imposter-bluff_icon.png',
+                            width: 90,
+                            height: 90,
+                            fit: BoxFit.cover,
                           ),
-                          Text(
-                            'BLUFF',
-                            style: TextStyle(
-                              color: AppColors.accent,
-                              fontSize: 52,
-                              fontWeight: FontWeight.w900,
-                              fontStyle: FontStyle.italic,
-                              letterSpacing: 12,
-                              shadows: [
-                                Shadow(color: AppColors.accent, blurRadius: 20, offset: Offset(0, 2)),
-                                Shadow(color: AppColors.accent, blurRadius: 40, offset: Offset(0, -2)),
-                              ],
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
 
-                      const SizedBox(height: 50),
+                      // --- UPGRADED SLEEK LOGO ---
+                      const Text(
+                        'IMPOSTER',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 42,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 16, // Wide spacing for premium look
+                        ),
+                      ),
+                      const Text(
+                        'BLUFF',
+                        style: TextStyle(
+                          color: AppColors.accent,
+                          fontSize: 42,
+                          fontWeight: FontWeight.w300, // Thin font for contrast
+                          letterSpacing: 20,
+                          shadows: [
+                            Shadow(color: AppColors.accent, blurRadius: 10),
+                          ],
+                        ),
+                      ),
+
+                      const SizedBox(height: 60),
 
                       // 1. OFFLINE LOCAL PLAY BUTTON
                       NeonButton(
@@ -104,7 +118,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       // 2. ONLINE MULTIPLAYER BUTTON
                       NeonButton(
                         text: 'GLOBAL MULTIPLAYER',
-                        icon: Icons.public,
+                        icon: Icons.wifi_tethering,
                         color: AppColors.accent,
                         onPressed: () {
                           Navigator.push(
@@ -150,9 +164,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.settings, color: AppColors.textSecondary, size: 30),
+                      Icon(Icons.settings, color: AppColors.textSecondary, size: 24),
                       SizedBox(width: 8),
-                      Text('SETTINGS', style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.bold, letterSpacing: 1.5))
+                      Text('SYSTEM PREFERENCES', style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.bold, letterSpacing: 2))
                     ],
                   ),
                 ),

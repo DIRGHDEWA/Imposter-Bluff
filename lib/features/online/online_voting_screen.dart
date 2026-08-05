@@ -5,7 +5,8 @@ import '../../core/constants/app_colors.dart';
 import '../../core/services/network_manager.dart';
 import '../../widgets/neon_button.dart';
 import 'online_results_screen.dart';
-import 'widgets/voice_controls_bar.dart'; // NEW
+import 'widgets/voice_controls_bar.dart';
+import 'widgets/global_chat_sheet.dart';
 
 class OnlineVotingScreen extends StatefulWidget {
   final String roomCode;
@@ -27,7 +28,8 @@ class _OnlineVotingScreenState extends State<OnlineVotingScreen> {
   late DatabaseReference _roomRef;
   StreamSubscription? _roomSubscription;
 
-  String? _selectedVote;
+  String? _temporarySelection; // Tracks item clicked before locking
+  String? _selectedVote;       // The final locked vote
   bool _hasVoted = false;
   List<String> _impostors = [];
 
@@ -72,16 +74,81 @@ class _OnlineVotingScreenState extends State<OnlineVotingScreen> {
     });
   }
 
-  void _castVote(String votedFor) async {
-    if (_hasVoted) return;
+  // Two-step verification confirmation step
+  void _confirmAndLockVote() async {
+    if (_hasVoted || _temporarySelection == null) return;
 
     setState(() {
-      _selectedVote = votedFor;
+      _selectedVote = _temporarySelection;
       _hasVoted = true;
     });
 
-    await NetworkManager.submitVote(widget.roomCode, widget.playerName, votedFor);
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('VOTE LOCKED IN.')));
+    await NetworkManager.submitVote(
+      widget.roomCode,
+      widget.playerName,
+      _selectedVote!,
+    );
+
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('VOTE LOCKED IN SUCCESSFULLY.'),
+          backgroundColor: AppColors.accent,
+        ),
+      );
+    }
+  }
+
+  Future<void> _tallyVotesWithMajorityRule() async {
+    final playersSnap = await _roomRef.child('players').get();
+    final votesSnap = await _roomRef.child('votes').get();
+
+    int totalPlayers = (playersSnap.value as Map).length;
+    int majorityThreshold = totalPlayers ~/ 2;
+
+    Map<String, int> voteCounts = {};
+    if (votesSnap.exists) {
+      Map<dynamic, dynamic> votes = votesSnap.value as Map<dynamic, dynamic>;
+      votes.forEach((voter, votedFor) {
+        voteCounts[votedFor] = (voteCounts[votedFor] ?? 0) + 1;
+      });
+    }
+
+    String? topVotedPlayer;
+    int highestVotes = 0;
+
+    voteCounts.forEach((player, count) {
+      if (count > highestVotes) {
+        highestVotes = count;
+        topVotedPlayer = player;
+      }
+    });
+
+    // ... inside your _tallyVotesWithMajorityRule() function ...
+
+    String winner = 'impostors';
+    String eliminated = 'No one (No Majority)';
+
+    // CREWMATES WIN RULE: The Impostor must receive STRICTLY > 50% of total votes
+    if (highestVotes > majorityThreshold && topVotedPlayer != null) {
+      eliminated = topVotedPlayer!;
+
+      // SAFEGUARD: Even if the imposter disconnected, check if the voted name was originally an imposter!
+      if (_impostors.contains(topVotedPlayer)) {
+        winner = 'crewmates'; // Caught an impostor!
+      } else {
+        winner = 'impostors'; // Eliminated a crewmate
+      }
+    } else {
+      // Tie or scattered vote: Impostors win by default
+      winner = 'impostors';
+    }
+
+    await _roomRef.update({
+      'status': 'results',
+      'winner': winner,
+      'eliminated': eliminated,
+    });
   }
 
   @override
@@ -98,7 +165,15 @@ class _OnlineVotingScreenState extends State<OnlineVotingScreen> {
         title: const Text('CAST YOUR VOTE'),
         backgroundColor: Colors.transparent,
         automaticallyImplyLeading: false,
-        actions: const [VoiceControlsBar()], // NEW: Voice Controls
+        actions: [
+          const VoiceControlsBar(),
+          IconButton(
+            icon: const Icon(Icons.chat, color: Colors.white),
+            onPressed: () {
+              GlobalChatSheet.show(context, widget.roomCode, widget.playerName);
+            },
+          ),
+        ],
       ),
       body: Column(
         children: [
@@ -106,7 +181,12 @@ class _OnlineVotingScreenState extends State<OnlineVotingScreen> {
             padding: EdgeInsets.all(24.0),
             child: Text(
               'ELIMINATE THE ANOMALY',
-              style: TextStyle(color: AppColors.accent, fontSize: 18, letterSpacing: 2, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                color: AppColors.accent,
+                fontSize: 18,
+                letterSpacing: 2,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
           Expanded(
@@ -127,28 +207,40 @@ class _OnlineVotingScreenState extends State<OnlineVotingScreen> {
                     final targetName = playerList[index]['name'];
                     final isMe = targetName == widget.playerName;
 
+                    // Highlight logic using the new temporary pointer variable
+                    final isSelected = _temporarySelection == targetName;
+
                     return GestureDetector(
-                      onTap: () => isMe ? null : _castVote(targetName),
+                      onTap: () {
+                        // Prevent clicking on yourself or modifying selections after locking
+                        if (isMe || _hasVoted) return;
+                        setState(() {
+                          _temporarySelection = targetName;
+                        });
+                      },
                       child: Card(
-                        // Fixed Deprecation: withOpacity is now withValues
-                        color: _selectedVote == targetName ? AppColors.accent.withValues(alpha: 0.3) : AppColors.surface,
+                        color: isSelected
+                            ? AppColors.accent.withValues(alpha: 0.2)
+                            : AppColors.surface,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                           side: BorderSide(
-                            color: _selectedVote == targetName ? AppColors.accent : AppColors.primary,
-                            width: _selectedVote == targetName ? 2 : 1,
+                            color: isSelected ? AppColors.accent : AppColors.primary,
+                            width: isSelected ? 2 : 1,
                           ),
                         ),
                         child: ListTile(
                           title: Text(
-                            targetName,
+                            targetName + (isMe ? ' (YOU)' : ''),
                             style: TextStyle(
                               color: isMe ? Colors.grey : Colors.white,
-                              fontWeight: _selectedVote == targetName ? FontWeight.bold : FontWeight.normal,
+                              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                             ),
                           ),
-                          trailing: _selectedVote == targetName
-                              ? const Icon(Icons.check_circle, color: AppColors.accent)
+                          trailing: _hasVoted && _selectedVote == targetName
+                              ? const Icon(Icons.lock, color: Colors.redAccent) // Visual lock indicator
+                              : isSelected
+                              ? const Icon(Icons.check_circle_outline, color: AppColors.accent)
                               : null,
                         ),
                       ),
@@ -158,6 +250,20 @@ class _OnlineVotingScreenState extends State<OnlineVotingScreen> {
               },
             ),
           ),
+
+          // Dynamic button configuration section based on state configurations
+          if (!_hasVoted)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              child: NeonButton(
+                text: 'LOCK VOTE',
+                icon: Icons.lock_outline,
+                color: AppColors.accent,
+                // Pass it directly; the internal method handles checking for empty selections Safely!
+                onPressed: _confirmAndLockVote,
+              ),
+            ),
+
           if (widget.isHost)
             Padding(
               padding: const EdgeInsets.all(24.0),
@@ -165,18 +271,22 @@ class _OnlineVotingScreenState extends State<OnlineVotingScreen> {
                 text: 'TALLY VOTES',
                 icon: Icons.calculate,
                 color: Colors.redAccent,
-                onPressed: () => NetworkManager.tallyVotes(widget.roomCode, _impostors),
+                onPressed: () => _tallyVotesWithMajorityRule(),
               ),
             )
           else if (_hasVoted)
             const Padding(
               padding: EdgeInsets.all(32.0),
               child: Text(
-                'VOTE SUBMITTED.\nWAITING FOR HOST TO TALLY...',
+                'VOTE SECURED.\nWAITING FOR PROTOCOL COMPUTATION...',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.textSecondary, letterSpacing: 1.5, height: 1.5),
+                style: TextStyle(
+                  color: AppColors.textSecondary,
+                  letterSpacing: 1.5,
+                  height: 1.5,
+                ),
               ),
-            )
+            ),
         ],
       ),
     );

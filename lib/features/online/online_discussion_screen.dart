@@ -5,8 +5,8 @@ import '../../core/constants/app_colors.dart';
 import '../../core/services/network_manager.dart';
 import '../../widgets/neon_button.dart';
 import 'online_voting_screen.dart';
-import '../../widgets/live_chat_sheet.dart';
-import 'widgets/voice_controls_bar.dart'; // NEW
+import 'widgets/voice_controls_bar.dart';
+import 'widgets/global_chat_sheet.dart';
 
 class OnlineDiscussionScreen extends StatefulWidget {
   final String roomCode;
@@ -28,15 +28,28 @@ class _OnlineDiscussionScreenState extends State<OnlineDiscussionScreen> {
   late DatabaseReference _roomRef;
   StreamSubscription? _roomSubscription;
 
-  int _timeLeft = 180;
+  int _timeLeft = 180; // Default fallback
   Timer? _timer;
 
   @override
   void initState() {
     super.initState();
     _roomRef = FirebaseDatabase.instance.ref('rooms/${widget.roomCode}');
-    _startTimer();
+    _fetchSettingsAndStart();
     _listenForVotingPhase();
+  }
+
+  Future<void> _fetchSettingsAndStart() async {
+    // Fetch custom discussion time from Host
+    final snapshot = await _roomRef.child('discussionTime').get();
+    if (snapshot.exists) {
+      if (mounted) {
+        setState(() {
+          _timeLeft = (snapshot.value as num).toInt();
+        });
+      }
+    }
+    _startTimer();
   }
 
   void _startTimer() {
@@ -99,71 +112,106 @@ class _OnlineDiscussionScreenState extends State<OnlineDiscussionScreen> {
         title: const Text('INTERROGATION PHASE'),
         backgroundColor: Colors.transparent,
         automaticallyImplyLeading: false,
-        actions: const [VoiceControlsBar()], // NEW: Voice Controls
-      ),
-      // Cleaned up FAB: Only chat remains since Voice is in AppBar
-      floatingActionButton: FloatingActionButton.extended(
-        heroTag: 'chat_btn',
-        backgroundColor: AppColors.accent,
-        icon: const Icon(Icons.chat, color: Colors.black),
-        label: const Text('OPEN COMMS', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
-        onPressed: () {
-          showModalBottomSheet(
-            context: context,
-            isScrollControlled: true,
-            backgroundColor: Colors.transparent,
-            builder: (context) => LiveChatSheet(
-              roomCode: widget.roomCode,
-              playerName: widget.playerName,
-            ),
-          );
-        },
-      ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text('DISCUSS AND IDENTIFY THE ANOMALY', style: TextStyle(color: AppColors.textSecondary, letterSpacing: 2)),
-              const SizedBox(height: 40),
-              Container(
-                padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 40),
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: timerColor, width: 2),
-                  boxShadow: [
-                    BoxShadow(color: timerColor.withValues(alpha: 0.3), blurRadius: 20, spreadRadius: 5)
-                  ],
-                ),
-                child: Text(
-                  _formattedTime,
-                  style: TextStyle(
-                    color: timerColor,
-                    fontSize: 70,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 5,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 60),
-              if (widget.isHost)
-                NeonButton(
-                  text: 'FORCE VOTE NOW',
-                  icon: Icons.how_to_vote,
-                  color: Colors.redAccent,
-                  onPressed: () => NetworkManager.startVoting(widget.roomCode),
-                )
-              else
-                const Text(
-                  'MAINTAINING COMMS...\nWAITING FOR HOST TO CALL A VOTE.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: AppColors.textSecondary, letterSpacing: 1.5, height: 1.5),
-                ),
-            ],
+        actions: [
+          const VoiceControlsBar(),
+          IconButton(
+            icon: const Icon(Icons.chat, color: Colors.white),
+            onPressed: () {
+              GlobalChatSheet.show(context, widget.roomCode, widget.playerName);
+            },
           ),
-        ),
+        ],
+      ),
+      body: Column(
+        children: [
+          const SizedBox(height: 20),
+          const Text('DISCUSS AND IDENTIFY THE ANOMALY', style: TextStyle(color: AppColors.textSecondary, letterSpacing: 2)),
+          const SizedBox(height: 20),
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 40),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: timerColor, width: 2),
+              boxShadow: [
+                BoxShadow(color: timerColor.withValues(alpha: 0.3), blurRadius: 20, spreadRadius: 5)
+              ],
+            ),
+            child: Text(
+              _formattedTime,
+              style: TextStyle(
+                color: timerColor,
+                fontSize: 50,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 5,
+              ),
+            ),
+          ),
+          const SizedBox(height: 30),
+
+          // NEW: Player UI List for easy discussion reference
+          Expanded(
+            child: StreamBuilder(
+              stream: _roomRef.child('players').onValue,
+              builder: (context, AsyncSnapshot<DatabaseEvent> snapshot) {
+                if (!snapshot.hasData || snapshot.data!.snapshot.value == null) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                Map<dynamic, dynamic> playersMap = snapshot.data!.snapshot.value as Map<dynamic, dynamic>;
+                List<dynamic> playerList = playersMap.values.toList();
+
+                return ListView.builder(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  itemCount: playerList.length,
+                  itemBuilder: (context, index) {
+                    final targetName = playerList[index]['name'];
+                    final isMe = targetName == widget.playerName;
+
+                    return Card(
+                      color: AppColors.surface,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        side: BorderSide(color: isMe ? AppColors.accent : AppColors.primary),
+                      ),
+                      child: ListTile(
+                        leading: const Icon(Icons.person, color: AppColors.secondary),
+                        title: Text(
+                          targetName,
+                          style: TextStyle(
+                            color: isMe ? AppColors.accent : Colors.white,
+                            fontWeight: isMe ? FontWeight.bold : FontWeight.normal,
+                          ),
+                        ),
+                        trailing: isMe ? const Text('YOU', style: TextStyle(color: AppColors.accent, fontSize: 10)) : null,
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+
+          if (widget.isHost)
+            Padding(
+              padding: const EdgeInsets.all(24.0),
+              child: NeonButton(
+                text: 'FORCE VOTE NOW',
+                icon: Icons.how_to_vote,
+                color: Colors.redAccent,
+                onPressed: () => NetworkManager.startVoting(widget.roomCode),
+              ),
+            )
+          else
+            const Padding(
+              padding: EdgeInsets.all(32.0),
+              child: Text(
+                'MAINTAINING COMMS...\nWAITING FOR HOST TO CALL A VOTE.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: AppColors.textSecondary, letterSpacing: 1.5, height: 1.5),
+              ),
+            ),
+        ],
       ),
     );
   }

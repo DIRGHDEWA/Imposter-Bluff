@@ -1,20 +1,24 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:firebase_database/firebase_database.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/services/network_manager.dart';
 import '../../core/models/category.dart';
 import '../../core/data/mock_categories.dart';
 import 'online_role_screen.dart';
-import 'widgets/voice_controls_bar.dart'; // NEW
+import 'widgets/voice_controls_bar.dart';
+import 'widgets/global_chat_sheet.dart';
 
 class OnlineCategoryScreen extends StatefulWidget {
   final String roomCode;
   final List<String> playerNames;
+  final String playerName;
 
   const OnlineCategoryScreen({
     super.key,
     required this.roomCode,
     required this.playerNames,
+    required this.playerName,
   });
 
   @override
@@ -28,6 +32,9 @@ class _OnlineCategoryScreenState extends State<OnlineCategoryScreen> {
   Map<int, double> _probabilities = {};
 
   final Set<GameCategory> _selectedCategories = {};
+
+  // NEW: Host setting for discussion time
+  int _discussionTime = 180;
 
   @override
   void initState() {
@@ -84,6 +91,11 @@ class _OnlineCategoryScreenState extends State<OnlineCategoryScreen> {
     GameWord chosenWord = allAvailableWords[random.nextInt(allAvailableWords.length)];
     GameCategory chosenCategory = _selectedCategories.firstWhere((c) => c.words.contains(chosenWord));
 
+    // Save custom time to database before starting
+    await FirebaseDatabase.instance.ref('rooms/${widget.roomCode}').update({
+      'discussionTime': _discussionTime
+    });
+
     await NetworkManager.startGame(
       roomCode: widget.roomCode,
       playerNames: widget.playerNames,
@@ -96,13 +108,12 @@ class _OnlineCategoryScreenState extends State<OnlineCategoryScreen> {
 
     if (context.mounted) {
       Navigator.pop(context);
-
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
           builder: (_) => OnlineRoleScreen(
             roomCode: widget.roomCode,
-            playerName: widget.playerNames.first,
+            playerName: widget.playerName,
             isHost: true,
           ),
         ),
@@ -168,7 +179,15 @@ class _OnlineCategoryScreenState extends State<OnlineCategoryScreen> {
       appBar: AppBar(
         title: const Text('SELECT DATABASES'),
         backgroundColor: Colors.transparent,
-        actions: const [VoiceControlsBar()], // NEW: Voice controls
+        actions: [
+          const VoiceControlsBar(),
+          IconButton(
+            icon: const Icon(Icons.chat, color: Colors.white),
+            onPressed: () {
+              GlobalChatSheet.show(context, widget.roomCode, widget.playerName);
+            },
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: _selectedCategories.isEmpty ? Colors.grey : AppColors.accent,
@@ -237,6 +256,24 @@ class _OnlineCategoryScreenState extends State<OnlineCategoryScreen> {
                       ),
                     ],
                   ),
+
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 8.0),
+                  child: Divider(color: Colors.white24),
+                ),
+
+                // NEW: Timer slider UI
+                const Text('DISCUSSION TIME', style: TextStyle(color: AppColors.textSecondary, letterSpacing: 2)),
+                Slider(
+                  activeColor: AppColors.primary,
+                  inactiveColor: Colors.grey.shade800,
+                  value: _discussionTime.toDouble(),
+                  min: 60,
+                  max: 300,
+                  divisions: 8,
+                  label: '$_discussionTime seconds',
+                  onChanged: (val) => setState(() => _discussionTime = val.toInt()),
+                ),
               ],
             ),
           ),

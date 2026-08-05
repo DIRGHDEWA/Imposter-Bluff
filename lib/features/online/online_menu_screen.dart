@@ -29,12 +29,13 @@ class _OnlineMenuScreenState extends State<OnlineMenuScreen> {
     _initDeepLinks(); // Start listening for links as soon as the screen loads
   }
 
-  // --- NEW: THE DEEP LINK CATCHER ---
+  // --- UPDATED: THE DEEP LINK CATCHER ---
   void _initDeepLinks() {
     _appLinks = AppLinks();
 
     _linkSubscription = _appLinks.uriLinkStream.listen((uri) {
-      if (uri.scheme == 'imposterbluff' && uri.host == 'join') {
+      // NEW: Checks if the link has a 'code' parameter, regardless of http or custom scheme
+      if (uri.queryParameters.containsKey('code')) {
         String? roomCode = uri.queryParameters['code'];
 
         if (roomCode != null && roomCode.isNotEmpty) {

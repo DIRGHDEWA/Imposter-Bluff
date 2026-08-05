@@ -6,6 +6,7 @@ import '../../core/services/network_manager.dart';
 import '../../widgets/neon_button.dart';
 import 'online_discussion_screen.dart';
 import 'widgets/voice_controls_bar.dart'; // NEW
+import 'widgets/global_chat_sheet.dart';
 
 class OnlineRoleScreen extends StatefulWidget {
   final String roomCode;
@@ -106,7 +107,17 @@ class _OnlineRoleScreenState extends State<OnlineRoleScreen> {
         title: const Text('CLASSIFIED ROLE'),
         backgroundColor: Colors.transparent,
         automaticallyImplyLeading: false,
-        actions: const [VoiceControlsBar()], // NEW: Voice controls
+        actions: [
+
+          const VoiceControlsBar(),
+
+          IconButton(
+            icon: const Icon(Icons.chat, color: Colors.white),
+            onPressed: () {
+              GlobalChatSheet.show(context, widget.roomCode, widget.playerName);
+            },
+          ),
+        ],
       ),
       body: Center(
         child: Padding(
@@ -114,7 +125,13 @@ class _OnlineRoleScreenState extends State<OnlineRoleScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text('YOU ARE ASSIGNED AS:', style: TextStyle(color: AppColors.textSecondary, letterSpacing: 2)),
+              const Text(
+                'YOU ARE ASSIGNED AS:',
+                style: TextStyle(
+                  color: AppColors.textSecondary,
+                  letterSpacing: 2,
+                ),
+              ),
               const SizedBox(height: 10),
               Text(
                 roleText,
@@ -123,7 +140,12 @@ class _OnlineRoleScreenState extends State<OnlineRoleScreen> {
                   fontSize: 48,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 5,
-                  shadows: [Shadow(color: roleColor.withValues(alpha: 0.5), blurRadius: 20)],
+                  shadows: [
+                    Shadow(
+                      color: roleColor.withValues(alpha: 0.5),
+                      blurRadius: 20,
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 40),
@@ -136,44 +158,101 @@ class _OnlineRoleScreenState extends State<OnlineRoleScreen> {
                 ),
                 child: Column(
                   children: [
-                    const Text('DATABASE CATEGORY', style: TextStyle(color: Colors.grey, fontSize: 12, letterSpacing: 2)),
+                    const Text(
+                      'DATABASE CATEGORY',
+                      style: TextStyle(
+                        color: Colors.grey,
+                        fontSize: 12,
+                        letterSpacing: 2,
+                      ),
+                    ),
                     const SizedBox(height: 8),
                     Text(
                       _category,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const Divider(color: Colors.grey, height: 30),
                     if (!_isImpostor) ...[
-                      const Text('TARGET WORD', style: TextStyle(color: Colors.grey, fontSize: 12, letterSpacing: 2)),
+                      const Text(
+                        'TARGET WORD',
+                        style: TextStyle(
+                          color: Colors.grey,
+                          fontSize: 12,
+                          letterSpacing: 2,
+                        ),
+                      ),
                       const SizedBox(height: 8),
                       Text(
                         _secretWord,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(color: AppColors.primary, fontSize: 28, fontWeight: FontWeight.bold, letterSpacing: 2),
+                        style: const TextStyle(
+                          color: AppColors.primary,
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 2,
+                        ),
                       ),
                       const SizedBox(height: 16),
-                      const Text('YOUR HINT', style: TextStyle(color: Colors.grey, fontSize: 12, letterSpacing: 2)),
+                      const Text(
+                        'YOUR HINT',
+                        style: TextStyle(
+                          color: Colors.grey,
+                          fontSize: 12,
+                          letterSpacing: 2,
+                        ),
+                      ),
                       const SizedBox(height: 8),
                       Text(
                         _hint,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.white70, fontSize: 16, fontStyle: FontStyle.italic),
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 16,
+                          fontStyle: FontStyle.italic,
+                        ),
                       ),
                     ] else ...[
-                      const Text('TARGET WORD', style: TextStyle(color: Colors.grey, fontSize: 12, letterSpacing: 2)),
+                      const Text(
+                        'TARGET WORD',
+                        style: TextStyle(
+                          color: Colors.grey,
+                          fontSize: 12,
+                          letterSpacing: 2,
+                        ),
+                      ),
                       const SizedBox(height: 8),
                       const Text(
                         'CLASSIFIED',
-                        style: TextStyle(color: Colors.redAccent, fontSize: 28, fontWeight: FontWeight.bold, letterSpacing: 4),
+                        style: TextStyle(
+                          color: Colors.redAccent,
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 4,
+                        ),
                       ),
                       const SizedBox(height: 16),
-                      const Text('SURVIVAL HINT', style: TextStyle(color: Colors.grey, fontSize: 12, letterSpacing: 2)),
+                      const Text(
+                        'SURVIVAL HINT',
+                        style: TextStyle(
+                          color: Colors.grey,
+                          fontSize: 12,
+                          letterSpacing: 2,
+                        ),
+                      ),
                       const SizedBox(height: 8),
                       Text(
                         _impostorHint,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.white70, fontSize: 16, fontStyle: FontStyle.italic),
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 16,
+                          fontStyle: FontStyle.italic,
+                        ),
                       ),
                     ],
                   ],
@@ -193,7 +272,11 @@ class _OnlineRoleScreenState extends State<OnlineRoleScreen> {
                 const Text(
                   'AWAITING HOST TO\nINITIATE INTERROGATION...',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: AppColors.textSecondary, letterSpacing: 1.5, height: 1.5),
+                  style: TextStyle(
+                    color: AppColors.textSecondary,
+                    letterSpacing: 1.5,
+                    height: 1.5,
+                  ),
                 ),
             ],
           ),
